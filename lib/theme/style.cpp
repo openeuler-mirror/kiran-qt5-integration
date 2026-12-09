@@ -665,6 +665,10 @@ void Style::drawPrimitive(QStyle::PrimitiveElement element, const QStyleOption *
             {
                 return Style::drawPrimitive(PE_FrameLineEdit, panel, painter, widget);
             }
+
+            // 无边框编辑框（QAbstractItemView 的内联重命名编辑器等）同样需要
+            // 填充背景，否则下层单元格文本会透出，出现重影
+            painter->fillRect(panel->rect, panel->palette.base());
             return;
         }
 
